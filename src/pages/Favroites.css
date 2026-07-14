@@ -1,0 +1,5 @@
+.favorites {
+  width: min(100% - 48px, clamp(980px, 82vw, 1680px));
+  margin: 0 auto;
+  padding: 64px 0;
+}

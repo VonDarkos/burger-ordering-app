@@ -1,0 +1,1 @@
+export type SortOrder = "default" | "name-asc" | "name-desc" | "price-asc" | "price-desc";

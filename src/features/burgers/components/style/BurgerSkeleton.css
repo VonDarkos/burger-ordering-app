@@ -1,0 +1,43 @@
+.burger-card--skeleton {
+  pointer-events: none;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #ececec 25%,
+    #f5f5f5 50%,
+    #ececec 75%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-loading 1.3s infinite;
+  border-radius: 10px;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 14px;
+}
+
+.skeleton-price {
+  width: 35%;
+  height: 18px;
+  margin-bottom: 20px;
+}
+
+.skeleton-button {
+  width: 120px;
+  height: 38px;
+  border-radius: 999px;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}

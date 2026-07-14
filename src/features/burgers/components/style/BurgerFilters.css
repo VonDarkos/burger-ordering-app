@@ -1,0 +1,172 @@
+.burger-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 280px) auto;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  margin-top: 38px;
+  padding: 18px;
+
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* Campo di ricerca e select */
+
+.burger-filters input,
+.burger-filters select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+
+  background-color: #f7f7f7;
+  border: 2px solid transparent;
+  border-radius: 14px;
+
+  color: #111;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Placeholder */
+
+.burger-filters input::placeholder {
+  color: #929292;
+  font-weight: 500;
+}
+
+/* Hover */
+
+.burger-filters input:hover,
+.burger-filters select:hover {
+  background-color: #f1f1f1;
+  border-color: #dedede;
+}
+
+/* Focus */
+
+.burger-filters input:focus,
+.burger-filters select:focus {
+  background-color: #ffffff;
+  border-color: #c76b00;
+  box-shadow: 0 0 0 4px rgba(199, 107, 0, 0.12);
+}
+
+/* Select */
+
+.burger-filters select {
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  padding-right: 48px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6b2800 50%),
+    linear-gradient(135deg, #6b2800 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 22px,
+    calc(100% - 16px) 22px;
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Pulsante reset */
+
+.burger-filters button {
+  min-height: 52px;
+  padding: 0 24px;
+
+  background-color: #111;
+  border: 2px solid #111;
+  border-radius: 14px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.burger-filters button:hover {
+  background-color: #c76b00;
+  border-color: #c76b00;
+  box-shadow: 0 10px 22px rgba(199, 107, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.burger-filters button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.burger-filters button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(199, 107, 0, 0.2);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .burger-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .burger-filters input {
+    grid-column: 1 / -1;
+  }
+
+  .burger-filters button {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .burger-filters {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .burger-filters input {
+    grid-column: auto;
+  }
+
+  .burger-filters input,
+  .burger-filters select,
+  .burger-filters button {
+    min-height: 50px;
+    border-radius: 12px;
+  }
+
+  .burger-filters button {
+    width: 100%;
+  }
+}

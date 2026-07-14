@@ -1,0 +1,191 @@
+.burger-card {
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.burger-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.13);
+}
+
+.burger-card__image-link {
+  display: block;
+  overflow: hidden;
+}
+
+.burger-card__image-link:focus-visible {
+  outline: 3px solid #f0b45a;
+  outline-offset: -3px;
+}
+
+.burger-card__image {
+  width: 100%;
+  height: clamp(220px, 18vw, 320px);
+  object-fit: cover;
+  display: block;
+  background: #f3f3f3;
+  transition: transform 0.35s ease;
+}
+
+.burger-card:hover .burger-card__image {
+  transform: scale(1.04);
+}
+
+.burger-card__content {
+  padding: 22px;
+}
+
+.burger-card__content h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 1.4vw, 1.55rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #111;
+}
+
+.burger-card__price {
+  width: fit-content;
+  margin: 0 0 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fff3dc;
+  color: #8a3b00;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.burger-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.burger-card__link,
+.add-button {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.burger-card__link {
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+}
+
+.burger-card__link:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+}
+
+.add-button {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  color: #111;
+}
+
+.add-button:hover {
+  background: #fff3dc;
+  border-color: #f0b45a;
+  color: #7a3300;
+  transform: translateY(-1px);
+}
+
+.burger-card__link:active,
+.add-button:active {
+  transform: translateY(0);
+}
+
+.favorite-button {
+  min-height: 44px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #ffffff;
+  color: #b4233c;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-family: inherit;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.favorite-button:hover {
+  background: #fff0f3;
+  border-color: #e86a7f;
+  color: #8f1830;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(180, 35, 60, 0.15);
+}
+
+.favorite-button--active {
+  background: #b4233c;
+  border-color: #b4233c;
+  color: #ffffff;
+}
+
+.favorite-button--active:hover {
+  background: #931b31;
+  border-color: #931b31;
+  color: #ffffff;
+}
+
+.favorite-button:active {
+  transform: translateY(0);
+}
+
+.favorite-button:focus-visible {
+  outline: 3px solid rgba(180, 35, 60, 0.3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .favorite-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .burger-card {
+    border-radius: 24px;
+  }
+
+  .burger-card__content {
+    padding: 20px;
+  }
+
+  .burger-card__link,
+  .add-button {
+    width: 100%;
+  }
+}

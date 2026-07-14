@@ -1,0 +1,86 @@
+.menu-burgers {
+  width: min(100% - 48px, clamp(980px, 82vw, 1680px));
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.menu-burgers__title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  color: #111;
+}
+
+.menu-burgers__subtitle {
+  max-width: 620px;
+  margin: 14px auto 0;
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.burger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  margin-top: 44px;
+}
+
+.searching-api {
+  width: fit-content;
+  max-width: 760px;
+  margin: 46px auto 0;
+  padding: 14px 22px;
+  background: #fff3dc;
+  color: #6b2800;
+  border-radius: 999px;
+  border: 2px dashed #c76b00;
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(199, 107, 0, 0.12);
+}
+
+.menu-burgers__state {
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #555;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.menu-burgers__state--error {
+  color: #d92d20;
+}
+
+@media (max-width: 1024px) {
+  .burger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-burgers {
+    width: min(100%, 92%);
+    padding: 42px 0;
+  }
+
+  .burger-grid {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+
+  .searching-api {
+    width: 100%;
+    border-radius: 22px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,27 @@
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 0;
+}
+
+.cart-list--empty {
+  min-height: calc(100vh - 230px);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.cart-list--empty h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: #111;
+}
+
+.cart-list--empty p {
+  margin: 8px 0 0;
+  color: #777;
+  font-size: 0.95rem;
+}
