@@ -1,6 +1,6 @@
 import BurgerCard from "../features/burgers/components/BurgerCard"
 import { useFavoriteStore } from "../store/FavoritesStore"
-import "./Favroites.css"
+import "./Favorites.css"
 
 export default function Favorites() {
   const favorites = useFavoriteStore((state)=>state.favorites)

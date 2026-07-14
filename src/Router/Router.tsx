@@ -1,6 +1,6 @@
 import { Route,Routes } from "react-router-dom";
 import MenuBurgers from "../pages/MenuBurgers";
-import BurgersDetails from "../pages/BurgersDetails";
+import BurgersDetails from "../pages/BurgerDetails";
 import Cart from "../pages/Cart";
 import Favorites from "../pages/Favorites";
 import Error404Page from "../pages/Error404Page";
