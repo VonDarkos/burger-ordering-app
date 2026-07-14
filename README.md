@@ -1,34 +1,106 @@
-# React + TypeScript + Vite
+# 🍔 Burger Ordering App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Modern burger ordering app built with React, TypeScript, Zustand and React Router.
 
-Currently, two official plugins are available:
+🔗 **Live Demo**
+https://my-burger-store.netlify.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 📖 Overview
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Burger Ordering App is a modern frontend application that allows users to browse burgers, search and sort products, manage favorites and a persistent shopping cart.
 
-Note: This will impact Vite dev & build performances.
+The project focuses on building a scalable React architecture using reusable components, Zustand for global state management and React Router for navigation.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## ✨ Features
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+- 🍔 Browse burger menu
+- 🔍 Search burgers
+- ↕️ Sort by name and price
+- 📄 Burger detail page
+- ❤️ Favorites system
+- 🛒 Shopping cart
+- ➕ Increase / decrease quantity
+- 💾 Persistent cart and favorites
+- 🚪 Animated cart drawer
+- 🔔 Toast notifications
+- ⚡ Skeleton loading
+- 📱 Responsive layout
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 🛠 Tech Stack
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Zustand
+- CSS
+- Fetch API
+
+---
+
+## 📸 Screenshots
+
+![Home](./screenshots/image.png)
+![Burger Detail](./screenshots/image-1.png)
+![Cart](./screenshots/image-2.png)
+![Favorites](./screenshots/image-3.png)
+
+---
+
+
+## 📂 Project Structure
+
+src/
+
+├── features/
+
+│ ├── burgers/
+
+│ ├── cart/
+
+│ ├── favorites/
+
+│ └── toast/
+
+├── layout/
+
+├── pages/
+
+├── store/
+
+├── hooks/
+
+└── types/
+
+---
+
+## 🧠 Architecture
+
+The application uses multiple Zustand stores following the Single Responsibility Principle.
+
+- BurgerStore
+- CartStore
+- FavoritesStore
+- UIStore
+- ToastStore
+
+Filtering logic is handled through a custom hook while URL filters are synchronized using React Router Search Params.
+
+---
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/VonDarkos/burger-ordering-app.git
+
+cd burger-ordering-app
+
+npm install
+
+npm run dev
