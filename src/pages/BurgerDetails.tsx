@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import { useBurgersQuery } from "../features/burgers/components/hooks/useBurgersQuery";
 import { useParams } from "react-router-dom";
-import { useBurgerStore } from "../store/BurgerStore";
 import { useCartStore } from "../store/CartStore";
 import "./BurgerDetails.css";
 import { useFavoriteStore } from "../store/FavoritesStore";
@@ -9,10 +8,7 @@ import { useToastStore } from "../store/ToastStore";
 export default function BurgersDetails() {
   const { id } = useParams<{ id: string }>();
 
-  const burgers = useBurgerStore((state) => state.burgers);
-  const loading = useBurgerStore((state) => state.loading);
-  const error = useBurgerStore((state) => state.error);
-  const fetchBurgers = useBurgerStore((state) => state.fetchBurgers);
+  const {data: burgers = [],isPending,isError,error,} = useBurgersQuery();
   const favorites = useFavoriteStore((state)=>state.favorites)
   const addToFavorites = useFavoriteStore((state)=>state.addToFavorites)
   const deleteFavorites = useFavoriteStore((state)=>state.deleteFavorites)
@@ -20,15 +16,18 @@ export default function BurgersDetails() {
   const showToast = useToastStore((state)=>state.showToast)
  
 
-  useEffect(() => {
-    if (burgers.length === 0) {
-      fetchBurgers();
-    }
-  }, [burgers.length, fetchBurgers]);
 
-  if (loading) return <p>Caricamento...</p>;
-  if (error) return <p>{error}</p>;
-  if (burgers.length === 0) return <p>Caricamento...</p>;
+  if (isPending) {
+  return <p>Caricamento...</p>;
+}
+
+if (isError) {
+  return <p>{error.message}</p>;
+}
+
+if (burgers.length === 0) {
+  return <p>Nessun burger trovato</p>;
+}
 
   const burger = burgers.find((burger) => String(burger.id) === String(id));
 
@@ -55,7 +54,6 @@ export default function BurgersDetails() {
     addToFavorites(burger);
     showToast(`${burger.name} added to favorites`);
   }
-    isFavorites ? deleteFavorites(burger.id) : addToFavorites(burger)
   }
 
   return (

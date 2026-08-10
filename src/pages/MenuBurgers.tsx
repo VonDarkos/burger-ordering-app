@@ -1,23 +1,15 @@
-import { useEffect } from "react"
-import { useBurgerStore } from "../store/BurgerStore"
+import { useBurgersQuery } from "../features/burgers/components/hooks/useBurgersQuery"
 import BurgerCard from "../features/burgers/components/BurgerCard"
 import "./MenuBurgers.css"
-import { useFilteredBurgers } from "../features/burgers/components/hooks/useFilteredBurgers"
 import BurgerFilters from "../features/burgers/components/BurgerFilters"
 import BurgerSkeleton from "../features/burgers/components/BurgerSkeleton"
+import { useFilteredBurgers } from "../features/burgers/components/hooks/useFilteredBurgers"
+
 export default function MenuBurgers() {
 
-  const burgers = useBurgerStore((state)=>state.burgers)
-  const loading = useBurgerStore((state)=>state.loading)
-  const error = useBurgerStore((state)=>state.error)
-  const filteredBurgers = useFilteredBurgers()
-  const fetchBurgers = useBurgerStore((state)=>state.fetchBurgers)
-
-  useEffect(()=>{
-    fetchBurgers()
-  },[fetchBurgers])
-
-  if (loading) {
+  const {data: burgers = [],isPending,isError,error} = useBurgersQuery();
+  const filteredBurgers = useFilteredBurgers(burgers)
+  if (isPending) {
   return (
     <main className="menu-burgers">
       <h1 className="menu-burgers__title">Burger Menu</h1>
@@ -30,8 +22,8 @@ export default function MenuBurgers() {
     </main>
   );
 }
-if (error) return <p className="menu-burgers__state menu-burgers__state--error">{error}</p>;
-if (burgers.length === 0) return <p className="menu-burgers__state">No Burgers</p>;
+if (isError) {return <p className="menu-burgers__state menu-burgers__state--error">{error.message}</p>};
+if (burgers.length === 0) {return <p className="menu-burgers__state">No Burgers</p>};
     
   
  return (

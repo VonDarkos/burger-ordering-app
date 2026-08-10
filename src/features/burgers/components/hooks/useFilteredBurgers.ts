@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useBurgerStore } from "../../../../store/BurgerStore";
+import type { Burger } from "../../../../types/BurgerType";
 
-export function useFilteredBurgers() {
-  const burgers = useBurgerStore((state) => state.burgers);
+export function useFilteredBurgers(burgers:Burger[]) {
+
   const [searchParams] = useSearchParams();
 
   const searchTerm =
